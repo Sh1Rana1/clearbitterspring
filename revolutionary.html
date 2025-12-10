@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>她是革命家 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 阅读页面特定样式 */
+        .article-container {
+            width: 100%;
+            max-width: 700px; /* 较窄的宽度适合阅读 */
+            margin: 0 auto;
+            padding: 4rem 2rem 8rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2; /* 宽松的行高 */
+            color: #ccc; /* 略暗的文字，更适合沉浸阅读 */
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+        }
+
+        /* 强调句样式 */
+        .highlight-text {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* 结尾装饰 */
+        .end-mark {
+            text-align: center;
+            margin-top: 4rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .article-title { font-size: 1.5rem; }
+            .article-content { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="article-container">
+            <a href="fiction.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 2rem; display: block; font-family: var(--font-mono); text-align: center;">&lt; BACK TO FICTION</a>
+            
+            <header class="article-header">
+                <h1 class="article-title">她是革命家</h1>
+                <div class="article-meta">2025.6.26 3.21</div>
+            </header>
+
+            <article class="article-content">
+                <p>他被询唤，泰然自若。只需看那桀骜的脚步，就知道他是革命家的恋人。</p>
+
+                <p>被告被控叛国，是危险的左翼分子，她的同伙叫她革命家。</p>
+                
+                <p>被告父亲惴惴不安。舆论其实对女儿抱有同情，毕竟女儿年轻而柔弱，哪怕犯下刺杀的罪过看起来也楚楚可怜。而且人们对富商普遍憎恨，甚至有很多人觉得她有侠客之风。</p>
+                
+                <p>现在，就看女儿恋人的供词了。</p>
+                
+                <p>只需要他说女儿在刺杀前的最后一面时其实已经动摇，是因为被同伙胁迫才为之，这样说大家就会把女儿拉出那个危险的身份，还原成热血上涌但却脆弱的普通女孩。</p>
+                
+                <p>恋人站在证人席。</p>
+                
+                <p>你是被告的恋人对么？</p>
+                
+                <p>是的。</p>
+                
+                <p>刺杀事件之前你是否有何和被告见过面。</p>
+                
+                <p>是的。</p>
+                
+                <p>当时发生了什么？</p>
+                
+                <p>我们拥吻，她说她一定要杀了那个人，为了祖国，以及人民，哪怕死也要杀。</p>
+                
+                <p>恋人无视她父亲错愕、恐惧、仇恨的眼光继续补充道：</p>
+                
+                <p>她说这些话时表情虽然平静但是无比坚定。她是一定要做这件事的，没有任何转还的余地。</p>
+                
+                <p>全场哗然。</p>
+                
+                <p>在死亡判决宣布的那一刻，父亲崩溃的揪住恋人的衣领，质问他为什么</p>
+                
+                <p>恋人说，因为她是革命家。随后转身离去，在她枪决当天撞柱而死</p>
+            </article>
+
+            <div class="end-mark">†</div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

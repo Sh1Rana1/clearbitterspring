@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一代女（五） | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 阅读页面特定样式 */
+        .article-container {
+            width: 100%;
+            max-width: 700px; /* 较窄的宽度适合阅读 */
+            margin: 0 auto;
+            padding: 4rem 2rem 8rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2; /* 宽松的行高 */
+            color: #ccc; /* 略暗的文字，更适合沉浸阅读 */
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+        }
+
+        /* 强调句样式 */
+        .highlight-text {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* 结尾装饰 */
+        .end-mark {
+            text-align: center;
+            margin-top: 4rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+        
+        /* 章节导航 */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        
+        .nav-link {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .article-title { font-size: 1.5rem; }
+            .article-content { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="article-container">
+            <a href="generation_woman_chapters.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 2rem; display: block; font-family: var(--font-mono); text-align: center;">&lt; BACK TO CHAPTERS</a>
+            
+            <header class="article-header">
+                <h1 class="article-title">一代女（五）</h1>
+                <div class="article-meta">2024.11.1 02:37</div>
+            </header>
+
+            <article class="article-content">
+                <p>你怎么了？</p>
+                <p>我不知道。</p>
+                <p>好吧，我也不知道你怎么了。等你想明白了告诉我吧，我一直都在，我会听你说的。</p>
+                <p>然后呢？</p>
+                <p>不知道，但我一直都会在这里。</p>
+                <p>你觉得我现在这样很不好么？我成了妓女，你是在等我变好么？</p>
+                <p>我不知道这对你来说是好是坏，只是你看着好像没初中的时候那么高兴了。所以我才问你，你怎么了？</p>
+                <p>我也不知道我怎么了。</p>
+                <p>没关系，我一直都在，你知道还是不知道我一直都在。</p>
+                <p>为什么？</p>
+                <p>因为我还活着啊，因为我活着也不是很开心。</p>
+                <p>这是交换么？</p>
+                <p>可能吧。而且我觉得只有我们俩在这，只能这样了。</p>
+                <p>你怎么了？</p>
+                <p>我不知道。谢谢你问我。</p>
+                <p>好吧。我永远都在。</p>
+                <p>我知道的。</p>
+                <p>22岁和初中同学的一次偶遇。我们在上学时没说过话，这次偶遇后直到96岁我死去我们都没再见过面，没再说过话。</p>
+                <p>她只是在这里，一直都在。</p>
+            </article>
+
+            <div class="end-mark">†</div>
+
+            <div class="chapter-nav">
+                <a href="generation_woman_4.html" class="nav-link">&lt; PREV: 第四章</a>
+                <span style="color: #333;">|</span>
+                <a href="generation_woman_6.html" class="nav-link">NEXT: 第六章 &gt;</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

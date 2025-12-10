@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女士们 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem 2rem 6rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #ddd;
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+            text-indent: 2em;
+        }
+        
+        .article-content p:first-of-type {
+            text-indent: 0;
+        }
+
+        @media (max-width: 600px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+            .article-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section" style="padding-bottom: 2rem;">
+            <a href="essays.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; ESSAYS</a>
+        </section>
+
+        <article class="article-container">
+            <header class="article-header">
+                <h1 class="article-title">女士们</h1>
+                <div class="article-meta">2025.7.12 01:27</div>
+            </header>
+            
+            <div class="article-content">
+                <p>出现在我生命中的女性朋友们都相当独特 她们身上的脆弱与不安像是某种锐利的物品 突兀的反抗一切 永远、永远向前走 拒绝以及创造</p>
+
+                <p>她们天生是革命家 具备浪漫气质</p>
+            </div>
+        </article>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. TEXT ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

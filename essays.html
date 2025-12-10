@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随笔 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 随笔页面 - 书籍目录风格 */
+        .essays-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        .essay-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .essay-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .catalog-entry {
+            display: flex;
+            align-items: flex-end; /* 底部对齐以配合虚线 */
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .catalog-entry:hover .entry-title {
+            color: var(--accent-red);
+            padding-left: 10px;
+        }
+        
+        .catalog-entry:hover .entry-dots {
+            border-bottom-color: var(--accent-red);
+            opacity: 0.5;
+        }
+        
+        .catalog-entry:hover .entry-page {
+            color: var(--text-primary);
+        }
+
+        .entry-title {
+            font-family: "Noto Serif SC", serif;
+            font-size: 1.3rem;
+            white-space: nowrap; /* 防止标题换行破坏布局，如果标题太长可能需要调整 */
+            transition: padding 0.3s ease, color 0.3s ease;
+            max-width: 70%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .entry-dots {
+            flex: 1;
+            border-bottom: 1px dotted #444;
+            margin: 0 1rem;
+            margin-bottom: 6px; /* 调整虚线垂直位置 */
+            transition: border-color 0.3s ease;
+        }
+
+        .entry-page {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            .entry-title {
+                font-size: 1.1rem;
+                white-space: normal; /* 移动端允许换行 */
+                max-width: 100%;
+            }
+            .catalog-entry {
+                flex-direction: column;
+                align-items: flex-start;
+                border-bottom: 1px solid #222;
+                padding-bottom: 1rem;
+            }
+            .entry-dots {
+                display: none;
+            }
+            .entry-page {
+                margin-top: 0.5rem;
+                font-size: 0.8rem;
+                align-self: flex-end;
+            }
+            .catalog-entry:hover .entry-title {
+                padding-left: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏切换按钮 -->
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="movies.html">[ 电影 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section">
+            <a href="works.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; BACK</a>
+            <h1 class="site-title" style="font-size: 3rem; letter-spacing: 5px;">ESSAYS</h1>
+            <h2 class="site-subtitle" style="font-family: var(--font-serif); margin-top: 0.5rem; color: #888;">随 笔</h2>
+            <div class="divider-symbol">†</div>
+            <div class="mantra">
+                <p>Absurdity and happiness.</p>
+            </div>
+        </section>
+
+        <section class="essays-container">
+
+            <ul class="essay-list">
+                <li class="essay-item">
+                    <a href="essay_summer_cold.html" class="catalog-entry">
+                        <span class="entry-title">在焦热的夏天里写出最深的寒意</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">01</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_haijie_1.html" class="catalog-entry">
+                        <span class="entry-title">和海姐（一）课间、晚自习与放学</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">02</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_land.html" class="catalog-entry">
+                        <span class="entry-title">土地</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">03</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_haijie_2.html" class="catalog-entry">
+                        <span class="entry-title">和海姐（二）过夜</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">04</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_afternoon.html" class="catalog-entry">
+                        <span class="entry-title">一个下午</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">05</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_revenge.html" class="catalog-entry">
+                        <span class="entry-title">“女人生下来就是为了复仇”</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">06</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_mourning.html" class="catalog-entry">
+                        <span class="entry-title">奔丧七日</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">07</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_cigarettes.html" class="catalog-entry">
+                        <span class="entry-title">香烟</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">08</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_ladies.html" class="catalog-entry">
+                        <span class="entry-title">女士们</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">09</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_pretend.html" class="catalog-entry">
+                        <span class="entry-title">别装女人了</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">10</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_hug.html" class="catalog-entry">
+                        <span class="entry-title">我什么都不需要我只需要你拥抱我一直一直</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">11</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_welcome.html" class="catalog-entry">
+                        <span class="entry-title">欢迎来到我的心</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">12</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_beijing.html" class="catalog-entry">
+                        <span class="entry-title">你在一千公里外的北京已经睡着了</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">13</span>
+                    </a>
+                </li>
+                <li class="essay-item">
+                    <a href="essay_pretty_sister.html" class="catalog-entry">
+                        <span class="entry-title">漂亮姐姐</span>
+                        <span class="entry-dots"></span>
+                        <span class="entry-page">14</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. TEXT ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

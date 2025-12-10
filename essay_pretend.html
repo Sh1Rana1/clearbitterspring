@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>别装女人了 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem 2rem 6rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #ddd;
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+            text-indent: 2em;
+        }
+        
+        .article-content p:first-of-type {
+            text-indent: 0;
+        }
+
+        @media (max-width: 600px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+            .article-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section" style="padding-bottom: 2rem;">
+            <a href="essays.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; ESSAYS</a>
+        </section>
+
+        <article class="article-container">
+            <header class="article-header">
+                <h1 class="article-title">别装女人了</h1>
+                <div class="article-meta">2025.7.29 21:18</div>
+            </header>
+            
+            <div class="article-content">
+                <p>众所周知我喜欢有点女性化的男生，也就是第一炉香张爱玲说乔琪乔有点“丫头气”。我喜欢过的男孩子们也都是这样，要么文静，要么留长头发，总之肯定不是大男子</p>
+
+                <p>可有趣的是在我和他们认识久了之后发现他们都在有意无意摆脱那些迷人的“丫头气”，不仅是更宏观的身为一个人去摆脱那些折磨他们的脆弱，而是他们很认可自己的男性身份并暗自以此为荣</p>
+
+                <p>我不遮拦的说我认为女性是比男性更先锋的，因为真正认可自己是一名女性的女士们是选择成为女性的，她们反思规训然后勇敢的选择成为女性，成为某些人眼中男不男女不女的存在，高贵的反叛；而男性之为男性往往不加反思。</p>
+
+                <p>他们一方面觉察出自身身为男子在男人堆里的不安，这种不安驱使他们迷恋女子身上带有幽灵气质的叛逆，可另一方面他们又如此认可自己的男性身份，几乎没想过成为女人，这注定了他们的“丫头气”只是肤浅的模仿、亟待解决的生长痛。</p>
+
+                <p>他们通常把女人看作“香草美人”，看作一个比喻一个符号，至多把女人看成“弥赛亚”，而他们的位置始终还是男性，那些反叛出来的真正的成长中的女人在他们视野之外，假装女人成了他们成长为男人途中的一个插曲</p>
+
+                <p>可是，缺乏对真正平等的其他性别的认识，他们的男性性也是不完善的阉人，他们从来没有真正的成为男人</p>
+
+                <p>想到“男人至死是少年”这句可笑的话其实某种程度也是事实，因为并不存在一个真正的成熟男性。这些男青年永远都是父亲的儿子</p>
+            </div>
+        </article>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. TEXT ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 主页特定样式调整 */
+        .hero-image-container {
+            margin: 2rem auto 4rem;
+            width: 100%;
+            max-width: 400px; /* 限制最大宽度 */
+            aspect-ratio: 1/1; /* 强制 1:1 比例 */
+            position: relative;
+        }
+
+        .hero-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #333; /* 相框边框 */
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+            filter: grayscale(100%); /* 默认黑白 */
+        }
+
+        .hero-link:hover .hero-image {
+            filter: grayscale(0%); /* 悬停彩色 */
+            transform: scale(1.05);
+        }
+
+        /* 悬停时的提示文字 */
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.3s;
+            text-align: center;
+            font-family: var(--font-serif);
+        }
+
+        .hero-link:hover .hero-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏切换按钮 -->
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="movies.html">[ 电影 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section">
+            <h1 class="site-title glitch" data-text="ClearBitterSpring">ClearBitterSpring</h1>
+            <h2 class="site-subtitle">愛</h2>
+            
+            <div class="divider-symbol">†</div>
+
+            <div class="mantra">
+                <p>心里有恨的人是幸福的</p>
+                <p>TA们知道什么是爱</p>
+            </div>
+        </section>
+
+        <!-- 核心视觉区域：随机展示 -->
+        <div class="hero-image-container">
+            <a href="#" id="random-link" class="hero-link">
+                <div id="random-image" class="hero-image"></div>
+                <div id="random-title" class="hero-overlay"></div>
+            </a>
+        </div>
+
+        <div class="mantra" style="margin-bottom: 3rem; text-align: center;">
+            <p style="font-family: var(--font-mono); font-size: 0.9rem;">PERSONAL SPACE</p>
+            <p style="font-weight: bold; letter-spacing: 5px;">个人空间</p>
+        </div>
+
+        <!-- 底部链接网格 -->
+        <section class="links-section">
+            <div class="links-grid" style="grid-template-columns: repeat(3, 1fr);"> 
+                <a href="music.html" class="link-item">
+                    <span class="link-en">Music</span>
+                    <span class="link-cn">音乐</span>
+                </a>
+                <a href="movies.html" class="link-item">
+                    <span class="link-en">Cinema</span>
+                    <span class="link-cn">电影</span>
+                </a>
+                <a href="works.html" class="link-item">
+                    <span class="link-en">Works</span>
+                    <span class="link-cn">创作</span>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. ALL RIGHTS RESERVED.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        // 侧边栏逻辑
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+
+        // 随机内容逻辑
+        // 定义内容库：包含诗歌和短篇小说的图片路径、标题和链接
+        const contentPool = [
+            // 诗歌
+            { title: "痛质女子", url: "poem_pain_woman.html", img: "images/poem_pain_woman.jpg" },
+            { title: "母神", url: "poem_mother_god.html", img: "images/poem_mother_god.jpg" },
+            { title: "亲爱的 我是", url: "poem_dear_i_am.html", img: "images/poem_dear_i_am.jpg" },
+            { title: "我把小指切下来给你", url: "poem_cut_finger.html", img: "images/poem_cut_finger.jpg" },
+            { title: "来吧", url: "poem_come_on.html", img: "images/poem_come_on.jpg" },
+            { title: "眼压", url: "poem_eye_pressure.html", img: "images/poem_eye_pressure.jpg" },
+            
+            // 短篇小说
+            { title: "妈妈", url: "mother.html", img: "images/mother.jpg" },
+            { title: "私奔", url: "elopement.html", img: "images/elopement.jpg" },
+            { title: "教皇的遭遇", url: "pope_encounter.html", img: "images/pope_encounter.jpg" },
+            { title: "她是革命家", url: "revolutionary.html", img: "images/revolutionary.jpg" },
+            { title: "你好公主，晚安", url: "hello_princess.html", img: "images/hello_princess.jpg" },
+            { title: "一个陌生男人的拜访", url: "stranger_visit.html", img: "images/stranger_visit.jpg" },
+            { title: "一百元", url: "hundred_yuan.html", img: "images/hundred_yuan.jpg" },
+            { title: "Ta是他", url: "he_is_him.html", img: "images/he_is_him.jpg" },
+            { title: "世界上最伟大的音乐家", url: "musician.html", img: "images/musician.jpg" },
+            { title: "鼓膜", url: "eardrum.html", img: "images/eardrum.jpg" }
+        ];
+
+        function setRandomContent() {
+            const randomIndex = Math.floor(Math.random() * contentPool.length);
+            const content = contentPool[randomIndex];
+            
+            const link = document.getElementById('random-link');
+            const imageDiv = document.getElementById('random-image');
+            const titleDiv = document.getElementById('random-title');
+
+            link.href = content.url;
+            imageDiv.style.backgroundImage = `url('${content.img}')`;
+            titleDiv.textContent = content.title;
+        }
+
+        // 页面加载时执行
+        document.addEventListener('DOMContentLoaded', setRandomContent);
+    </script>
+</body>
+</html>

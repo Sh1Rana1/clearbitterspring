@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一代女（十二） | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 阅读页面特定样式 */
+        .article-container {
+            width: 100%;
+            max-width: 700px; /* 较窄的宽度适合阅读 */
+            margin: 0 auto;
+            padding: 4rem 2rem 8rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2; /* 宽松的行高 */
+            color: #ccc; /* 略暗的文字，更适合沉浸阅读 */
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+        }
+
+        /* 强调句样式 */
+        .highlight-text {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* 结尾装饰 */
+        .end-mark {
+            text-align: center;
+            margin-top: 4rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+        
+        /* 章节导航 */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        
+        .nav-link {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .article-title { font-size: 1.5rem; }
+            .article-content { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="article-container">
+            <a href="generation_woman_chapters.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 2rem; display: block; font-family: var(--font-mono); text-align: center;">&lt; BACK TO CHAPTERS</a>
+            
+            <header class="article-header">
+                <h1 class="article-title">一代女（十二）</h1>
+                <div class="article-meta">2025.4.10 04:30</div>
+            </header>
+
+            <article class="article-content">
+                <p>那天我在场。</p>
+                <p>一群年轻学生载歌载舞的，卡比利亚身处其中。我就知道那男的是个骗子下来，怎么可能真的娶她呢？</p>
+                <p>当时她说她要和那男的结婚，我和旺达劝了又劝，怎么也劝不住。</p>
+                <p>这不，房子卖了钱也没了，全被骗了。我站在不远处的山坡上，和另一个客人喝酒，不时往这边看。</p>
+                <p>我当然不是那种冷酷的人啦。我知道卡比利亚无论如何也不会被打倒。</p>
+                <p>周围的红男绿女一唱歌一跳舞，卡比利亚就活了过来。</p>
+                <p>那男人，就从人群后走了过来。</p>
+                <p>我不知道他说了什么，总之他们抱在了一起。</p>
+                <p>后来卡比利亚和我说，他不叫奥斯卡，叫莫迪；她不叫卡比利亚，叫玛利亚。</p>
+                <p>那天我喝到大脑清醒，身体消失。</p>
+                <p>我咬自己的胳膊，在我可能咬到的一切地方留下齿痕。</p>
+            </article>
+
+            <div class="end-mark">†</div>
+
+            <div class="chapter-nav">
+                <a href="generation_woman_11.html" class="nav-link">&lt; PREV: 第十一章</a>
+                <span style="color: #333;">|</span>
+                <a href="generation_woman_13.html" class="nav-link">NEXT: 第十三章 &gt;</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

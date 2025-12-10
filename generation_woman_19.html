@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一代女（十九） | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 阅读页面特定样式 */
+        .article-container {
+            width: 100%;
+            max-width: 700px; /* 较窄的宽度适合阅读 */
+            margin: 0 auto;
+            padding: 4rem 2rem 8rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2; /* 宽松的行高 */
+            color: #ccc; /* 略暗的文字，更适合沉浸阅读 */
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+        }
+
+        /* 强调句样式 */
+        .highlight-text {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* 结尾装饰 */
+        .end-mark {
+            text-align: center;
+            margin-top: 4rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+        
+        /* 章节导航 */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        
+        .nav-link {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .article-title { font-size: 1.5rem; }
+            .article-content { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="article-container">
+            <a href="generation_woman_chapters.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 2rem; display: block; font-family: var(--font-mono); text-align: center;">&lt; BACK TO CHAPTERS</a>
+            
+            <header class="article-header">
+                <h1 class="article-title">一代女（十九）</h1>
+                <div class="article-meta">2025.6.14 15:12</div>
+            </header>
+
+            <article class="article-content">
+                <p>我随身携带的东西有：</p>
+                <p>手机、充电宝、数据线、耳机、、150页以内的书、a6笔记本、三色圆珠笔、粉饼、口红、梳子、防静电喷雾、钱包（内有200元以上现金、公交卡、身份证、银行卡）、香水、安全套、短效避孕药、开刃蝴蝶刀</p>
+                <p>我必须时刻准备好被抛弃，然后抛弃我自己。被抛弃的日子，一秒也活不下去</p>
+            </article>
+
+            <div class="end-mark">†</div>
+
+            <div class="chapter-nav">
+                <a href="generation_woman_18.html" class="nav-link">&lt; PREV: 第十八章</a>
+                <span style="color: #333;">|</span>
+                <a href="generation_woman_20.html" class="nav-link">NEXT: 第二十章 &gt;</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

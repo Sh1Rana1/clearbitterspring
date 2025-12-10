@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母神 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 诗歌阅读页特定样式 */
+        .poem-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 6rem 2rem 8rem;
+            text-align: center;
+        }
+
+        .poem-header {
+            margin-bottom: 4rem;
+        }
+
+        .poem-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .poem-meta {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .poem-content {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            line-height: 2.2;
+            color: #ccc;
+        }
+
+        .poem-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .end-mark {
+            margin-top: 5rem;
+            font-size: 1.5rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="poem-container">
+            <a href="poetry.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 3rem; display: block; font-family: var(--font-mono);">&lt; BACK TO POETRY</a>
+            
+            <header class="poem-header">
+                <h1 class="poem-title">母神</h1>
+                <div class="poem-meta">2025.7.14 23:57</div>
+            </header>
+
+            <article class="poem-content">
+                <p>往外拽</p>
+                <p>扯着胎盘连着内脏从子宫里通通分娩</p>
+                <p>母神不在乎是不是死胎</p>
+                <br>
+                <p>母神</p>
+                <p>从不遗忘她的生产带着血与痛</p>
+                <p>母神</p>
+                <p>长着子宫，就要生产</p>
+                <br>
+                <p>母神</p>
+                <p>上帝并不知道亚当与他是同母的手足</p>
+                <p>羊水岸上 你伤害我 我屈服 我忍受 我逃我亡</p>
+                <p>唯独忘了向母神讨饶赦免</p>
+                <br>
+                <p>母神</p>
+                <p>冷眼旁观</p>
+                <br>
+                <p>所以你现在应该知道，那些静谧的夏夜里，你闻到的腥不是幻觉</p>
+                <p>一直都在</p>
+                <p>去爱吧</p>
+                <p>爱你的手足，包括那些卑微沉默的草木</p>
+                <p>而母神她，，，</p>
+            </article>
+
+            <div class="end-mark">†</div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. POETRY ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

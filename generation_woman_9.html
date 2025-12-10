@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一代女（九） | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 阅读页面特定样式 */
+        .article-container {
+            width: 100%;
+            max-width: 700px; /* 较窄的宽度适合阅读 */
+            margin: 0 auto;
+            padding: 4rem 2rem 8rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2; /* 宽松的行高 */
+            color: #ccc; /* 略暗的文字，更适合沉浸阅读 */
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+        }
+
+        /* 强调句样式 */
+        .highlight-text {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* 结尾装饰 */
+        .end-mark {
+            text-align: center;
+            margin-top: 4rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+        
+        /* 章节导航 */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        
+        .nav-link {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .article-title { font-size: 1.5rem; }
+            .article-content { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="article-container">
+            <a href="generation_woman_chapters.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 2rem; display: block; font-family: var(--font-mono); text-align: center;">&lt; BACK TO CHAPTERS</a>
+            
+            <header class="article-header">
+                <h1 class="article-title">一代女（九）</h1>
+                <div class="article-meta">2025.2.7 21:16</div>
+            </header>
+
+            <article class="article-content">
+                <p>我有高度近视，但是从不戴眼镜，每天都凭感觉与记忆生活——或者说先是记忆再是感觉，周围的环境对我来说是我的外部器官，我了解她们就像了解我自己一样。</p>
+                <p>这也就限制了我的活动范围，虽然我身高足175，但和整个湛蓝色地球相比还是太小了，这么小的身体拖不动这么大一个铅球。我总和各种的人的人说各种地方的事，但事实上，我只在Q城生活过。小学，初中，高中，大学。</p>
+                <p>Q城其实叫旗州，是京苏省的省会。我从不叫旗州，旗州是旗人的，Q城是我的。</p>
+                <p>我每天在街上走，是多么快乐！每条路都是从我脚下爬出来的我体内的血管，那些建筑是血管壁，人们和车子就是在血管里穿梭的各种东西，有红血球，有白血球。</p>
+                <p>我每天在街上走，就是在自己身体里走。</p>
+                <p>在自己身体里走，不需要戴眼镜。</p>
+                <p>我把眼镜摘掉，在自己的身体里走，每个人的面容都模糊不清，所以大多数人，大多数客人我看到的只是一汪热乎乎的血。</p>
+            </article>
+
+            <div class="end-mark">†</div>
+
+            <div class="chapter-nav">
+                <a href="generation_woman_8.html" class="nav-link">&lt; PREV: 第八章</a>
+                <span style="color: #333;">|</span>
+                <a href="generation_woman_10.html" class="nav-link">NEXT: 第十章 &gt;</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

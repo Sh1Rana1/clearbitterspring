@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>痛质女子 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 诗歌阅读页特定样式 */
+        .poem-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 6rem 2rem 8rem;
+            text-align: center;
+        }
+
+        .poem-header {
+            margin-bottom: 4rem;
+        }
+
+        .poem-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .poem-meta {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .poem-content {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            line-height: 2.2;
+            color: #ccc;
+        }
+
+        .poem-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .end-mark {
+            margin-top: 5rem;
+            font-size: 1.5rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="poem-container">
+            <a href="poetry.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 3rem; display: block; font-family: var(--font-mono);">&lt; BACK TO POETRY</a>
+            
+            <header class="poem-header">
+                <h1 class="poem-title">痛质女子</h1>
+                <div class="poem-meta">2025.6.9 23:14</div>
+            </header>
+
+            <article class="poem-content">
+                <p>痛觉神经是我的本质</p>
+                <p>在体内千丝万缕</p>
+                <p>你的消息你的关心你的热情忽然收回</p>
+                <p>我无从问起</p>
+                <p>只能感到痛</p>
+                <br>
+                <p>我愿意把我的心挖出来给你看</p>
+                <p>那些所谓主体性简直太可笑</p>
+                <p>不被爱就是不被爱</p>
+                <p>不被你爱就是不被你爱</p>
+                <br>
+                <p>认识你以来，我的全部主体性都在于：</p>
+                <p>我愿意把我的心挖出来给你看</p>
+                <p>心牵扯出的一串脉络是我的全部本质</p>
+            </article>
+
+            <div class="end-mark">†</div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. POETRY ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

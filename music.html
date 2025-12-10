@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 音乐页面特定样式 */
+        .shelf-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #050505;
+            border: 20px solid #1a1a1a;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+            position: relative;
+            min-height: 800px; /* 保持高度一致，防止翻页跳动 */
+        }
+
+        .shelf-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: repeating-linear-gradient(90deg, transparent 0, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .record-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+            display: none; /* 默认隐藏，通过JS控制显示 */
+        }
+
+        .record-grid.active {
+            display: grid;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .record-slot {
+            aspect-ratio: 1 / 1;
+            background-color: #000;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,1);
+            border-bottom: 8px solid #222;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .album-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        .record-slot:hover .album-cover {
+            filter: grayscale(0%) contrast(1.2);
+            transform: scale(1.05);
+        }
+
+        .vinyl-disc {
+            position: absolute;
+            top: 5px; right: 5px; bottom: 5px; left: 5px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #111 30%, #000 31%, #000 40%, #111 41%, #111 100%);
+            z-index: -1;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background-image: repeating-radial-gradient(#111 0, #111 2px, #222 3px, #111 4px);
+        }
+
+        .record-slot:hover .vinyl-disc {
+            transform: translateX(40%);
+        }
+
+        .album-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            background: rgba(0,0,0,0.9);
+            color: #fff;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--accent-red);
+        }
+
+        .record-slot:hover .album-info {
+            transform: translateY(0);
+        }
+
+        /* 分页控制 */
+        .pagination-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 2rem;
+            font-family: var(--font-mono);
+        }
+
+        .page-btn {
+            background: transparent;
+            border: 1px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 5px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            border-color: #333;
+            color: #333;
+        }
+
+        .page-indicator {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .record-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html" style="color: var(--accent-red); text-decoration: line-through;">[ 音乐 ]</a></li>
+                <li><a href="movies.html">[ 电影 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section" style="padding-bottom: 2rem;">
+            <a href="index.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block;">&lt; BACK</a>
+            <h1 class="site-title" style="font-size: 2.5rem;">MUSIC ARCHIVE</h1>
+            <div class="divider-symbol">†</div>
+            <div class="mantra">
+                <p>听觉残留物</p>
+            </div>
+        </section>
+
+        <section class="shelf-container">
+            <!-- 第一页 -->
+            <div class="record-grid active" id="page-1">
+                <!-- 1. Jabberloop 台湾特选辑 -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=2966183')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/2966183.jpg" alt="Jabberloop 台湾特选辑" class="album-cover">
+                    <div class="album-info">
+                        <strong>Jabberloop 台湾特选辑</strong><br><span>JABBERLOOP</span>
+                    </div>
+                </div>
+                <!-- 2. Phantom Rhythm 幽靈節奏 -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=79893983')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/79893983.jpg" alt="Phantom Rhythm 幽靈節奏" class="album-cover">
+                    <div class="album-info">
+                        <strong>Phantom Rhythm 幽靈節奏</strong><br><span>工工工</span>
+                    </div>
+                </div>
+                <!-- 3. CHROMAKOPIA -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=252094934')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/252094934.jpg" alt="CHROMAKOPIA" class="album-cover">
+                    <div class="album-info">
+                        <strong>CHROMAKOPIA</strong><br><span>Tyler, The Creator</span>
+                    </div>
+                </div>
+                <!-- 4. hexed! -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=259798268')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/259798268.jpg" alt="hexed!" class="album-cover">
+                    <div class="album-info">
+                        <strong>hexed!</strong><br><span>aya</span>
+                    </div>
+                </div>
+                <!-- 5. 收敛水 -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=7547')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/7547.jpg" alt="收敛水" class="album-cover">
+                    <div class="album-info">
+                        <strong>收敛水</strong><br><span>蛋堡</span>
+                    </div>
+                </div>
+                <!-- 6. 無罪モラトリアム -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=61643')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/61643.jpg" alt="無罪モラトリアム" class="album-cover">
+                    <div class="album-info">
+                        <strong>無罪モラトリアム</strong><br><span>椎名林檎</span>
+                    </div>
+                </div>
+                <!-- 7. DON'T TAP THE GLASS -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=278949442')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/278949442.jpg" alt="DON'T TAP THE GLASS" class="album-cover">
+                    <div class="album-info">
+                        <strong>DON'T TAP THE GLASS</strong><br><span>Tyler, The Creator</span>
+                    </div>
+                </div>
+                <!-- 8. Just Got Back From the Discomfort -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=85905088')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/85905088.jpg" alt="Just Got Back From the Discomfort" class="album-cover">
+                    <div class="album-info">
+                        <strong>Just Got Back...</strong><br><span>The Brave Little Abacus</span>
+                    </div>
+                </div>
+                <!-- 9. The New Sound -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=249028876')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/249028876.jpg" alt="The New Sound" class="album-cover">
+                    <div class="album-info">
+                        <strong>The New Sound</strong><br><span>Geordie Greep</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二页 -->
+            <div class="record-grid" id="page-2">
+                <!-- 10. 我想我会让你轻松 -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=286316976')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/286316976.jpg" alt="我想我会让你轻松" class="album-cover">
+                    <div class="album-info">
+                        <strong>我想我会让你轻松</strong><br><span>小老虎 / Soulspeak</span>
+                    </div>
+                </div>
+                <!-- 11. 鬣 -->
+                <div class="record-slot" onclick="window.open('https://music.163.com/album?id=2092670')">
+                    <div class="vinyl-disc"></div>
+                    <img src="images/2092670.jpg" alt="鬣" class="album-cover">
+                    <div class="album-info">
+                        <strong>鬣</strong><br><span>GO!GO!7188</span>
+                    </div>
+                </div>
+                <!-- 补齐空格子以保持架子形状 -->
+                <div class="record-slot" style="cursor: default; pointer-events: none; border: none; box-shadow: none; background: transparent;"></div>
+                <div class="record-slot" style="cursor: default; pointer-events: none; border: none; box-shadow: none; background: transparent;"></div>
+                <div class="record-slot" style="cursor: default; pointer-events: none; border: none; box-shadow: none; background: transparent;"></div>
+                <div class="record-slot" style="cursor: default; pointer-events: none; border: none; box-shadow: none; background: transparent;"></div>
+                <div class="record-slot" style="cursor: default; pointer-events: none; border: none; box-shadow: none; background: transparent;"></div>
+                <div class="record-slot" style="cursor: default; pointer-events: none; border: none; box-shadow: none; background: transparent;"></div>
+                <div class="record-slot" style="cursor: default; pointer-events: none; border: none; box-shadow: none; background: transparent;"></div>
+            </div>
+
+            <div class="pagination-controls">
+                <button class="page-btn" id="prevBtn" onclick="changePage(-1)" disabled>&lt; PREV</button>
+                <span class="page-indicator" id="pageIndicator">PAGE 1 / 2</span>
+                <button class="page-btn" id="nextBtn" onclick="changePage(1)">NEXT &gt;</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. MUSIC ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        // 侧边栏逻辑
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+
+        // 分页逻辑
+        let currentPage = 1;
+        const totalPages = 2;
+
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            if (newPage < 1 || newPage > totalPages) return;
+
+            // 隐藏当前页
+            document.getElementById(`page-${currentPage}`).classList.remove('active');
+            
+            // 显示新页面
+            document.getElementById(`page-${newPage}`).classList.add('active');
+            
+            currentPage = newPage;
+            
+            // 更新按钮状态
+            document.getElementById('prevBtn').disabled = (currentPage === 1);
+            document.getElementById('nextBtn').disabled = (currentPage === totalPages);
+            document.getElementById('pageIndicator').innerText = `PAGE ${currentPage} / ${totalPages}`;
+        }
+    </script>
+</body>
+</html>

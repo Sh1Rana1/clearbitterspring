@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香烟 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem 2rem 6rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #ddd;
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+            text-indent: 2em;
+        }
+        
+        .article-content p:first-of-type {
+            text-indent: 0;
+        }
+
+        @media (max-width: 600px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+            .article-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section" style="padding-bottom: 2rem;">
+            <a href="essays.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; ESSAYS</a>
+        </section>
+
+        <article class="article-container">
+            <header class="article-header">
+                <h1 class="article-title">香烟</h1>
+                <div class="article-meta">2025.6.27 17:40</div>
+            </header>
+            
+            <div class="article-content">
+                <p>抽烟的人被排斥，所以获得另一种自由。ta们不得不为自己找一个无人之处，在这里只有不健康的同类，烟雾缭绕的小圈子存在一种秘而不宣的紧密联系。</p>
+
+                <p>抽烟的人遇到另一个抽烟的人，当然会心领神会。</p>
+
+                <p>抽烟、酗酒的动作都像是吸吮母亲的乳房，似乎暗合弗洛伊德的口欲期，给我带来安全感；偶尔产生的朦胧与迷幻，使这样一种小幅度的违背扩大，如同象征、徽章、比喻。</p>
+
+                <p>这样多出来的行为习惯，让我也似乎多出来一种和人亲密接触的可能，比如烟吻，比如一起在地铁站吸烟，比如他用打火机给我照明，让我看清他的银钗上印的是谁，那晚我们都是妙玉，以及他在昏暗之中吸烟看着我，让我难得的不好意思。</p>
+
+                <p>这样的发生在身体上的行为让我迷恋。我想无论如何我都不会讨厌他，他的怀抱让我拥有了自己的身体，我关心自己的身体，健康、胖瘦、美丽洁净与否，而且我逐渐掌握控制自己身体的能力。我想如果有人抱一抱悦子，她这样不断流血的精神肉块的尖叫声也会逐渐减弱吧。</p>
+
+                <p>这一切都让香烟的香字充满暧昧</p>
+            </div>
+        </article>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. TEXT ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

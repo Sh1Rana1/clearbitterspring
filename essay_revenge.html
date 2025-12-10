@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“女人生下来就是为了复仇” | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem 2rem 6rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #ddd;
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+            text-indent: 2em;
+        }
+        
+        .article-content p:first-of-type {
+            text-indent: 0;
+        }
+
+        @media (max-width: 600px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+            .article-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section" style="padding-bottom: 2rem;">
+            <a href="essays.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; ESSAYS</a>
+        </section>
+
+        <article class="article-container">
+            <header class="article-header">
+                <h1 class="article-title">“女人生下来就是为了复仇”</h1>
+                <div class="article-meta">2025.4.12 00:06</div>
+            </header>
+            
+            <div class="article-content">
+                <p>因为《女囚701》和冬天聊到了女性复仇题材。</p>
+
+                <p>她推荐给我的《性女复仇日记》里有着几乎所有女性复仇题材的通病，即在表现女性受虐时居然把镜头对准受害者而非施暴者。这部更过分，在表现接客的桥段时直接把镜头放到交合处特写，虽然是从a片剪过来的但我们都无法接受。</p>
+
+                <p>我们也都讨厌色戒，因为其中只拍了汤唯的隐私部位，而梁朝伟的生殖器只有一团黑影。大多数电影，对于男性性器官讳莫如深，对于女性性器官恨不得扒开来看，我想这些男导演男演员也知道被拍就是被冒犯，所以那些所谓艺术的牺牲到了自己头上就统统不作数；如果用男人的性器官携带着攻击性和侵略性来辩解就更可笑了，且不说那一小节能侵略到谁，为什么男人的性器官就是攻击而女人的不是？</p>
+
+                <p>冬天说，好像99％的女人都是被逼着才复仇，这话一点不假。和女子本弱为母则刚一个道理，在一些创作者心里女人就是逆来顺受的动物，永远需要保护，只要不出意外就能一辈子混吃等死。而这是一种卑鄙的遮蔽，难道没有这个意外、没有那些不符道德常规的变态，那些常规对女人就是公平的么？那些被打破之前的平静的生活对女人就是幸福的么？大多数的女性复仇题材，都是推出来一个看似例外不正常的无耻之徒当替罪羊，整个世界都躲在这个变态身后逃脱了审判，到最后唯一的受害者就只有那个飞来横祸的女人，有些导演为了给男人贴金还要把施暴者塑造的人性未泯，让女人复仇后感到迷茫与悔恨。</p>
+
+                <p>“女人生下来就是为了复仇”，是《女囚701》主题曲的一句歌词。女人的恨，望文生义一下，就像《修罗雪姬》里主角所讲：“我从生下来睁开眼睛就记得所有的事，这就是我的仇。”</p>
+
+                <p>希望接下来看到的女性复仇题材，女人不是所谓的幸福失去了才复仇，复仇时杀人的手一下也不要抖。</p>
+            </div>
+        </article>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. TEXT ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

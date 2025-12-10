@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .movies-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+            display: flex;
+            flex-direction: row; /* 横向排列 */
+            justify-content: center; /* 居中 */
+            gap: 4rem; /* 调整间距 */
+            flex-wrap: wrap; /* 允许在窄屏幕换行 */
+            align-items: flex-start; /* 顶部对齐 */
+        }
+
+        /* 在桌面端，每个模块占据一半宽度（减去间距后） */
+        .movie-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 确保flex项不会因为容器缩小而被压缩 */
+            /* min-width: 400px; */ /* 暂时移除最小宽度限制，让其自适应 */
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 1rem;
+            width: 100%;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        /* 叠放容器 */
+        .stack-container {
+            position: relative;
+            width: 200px; /* 进一步缩小基础卡片宽度，为偏移留空间 */
+            height: 300px; /* 进一步缩小基础卡片高度 */
+            /* 预留空间给偏移的卡片 */
+            margin-bottom: 120px; 
+            margin-right: 120px; 
+        }
+
+        .stack-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #111;
+            border: 1px solid #333;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .poster-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5) contrast(1.2); /* 默认：压暗，保留色彩 */
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* 叠放逻辑：
+           适度减小偏移量，改为 40px
+        */
+
+        .stack-card:nth-child(1) {
+            z-index: 1;
+            transform: translate(0, 0);
+        }
+
+        .stack-card:nth-child(2) {
+            z-index: 2;
+            transform: translate(40px, 40px);
+        }
+
+        .stack-card:nth-child(3) {
+            z-index: 3;
+            transform: translate(80px, 80px);
+        }
+
+        .stack-card:nth-child(4) {
+            z-index: 4;
+            transform: translate(120px, 120px);
+        }
+
+        /* 悬停效果：最上面的卡片变亮，整体稍微散开 */
+        .stack-container:hover .stack-card:last-child .poster-image {
+            filter: brightness(1.1) contrast(1.1);
+            transform: scale(1.05);
+        }
+
+        .stack-container:hover .stack-card:nth-child(1) { transform: translate(-10px, -10px); }
+        .stack-container:hover .stack-card:nth-child(2) { transform: translate(45px, 45px); }
+        .stack-container:hover .stack-card:nth-child(3) { transform: translate(90px, 90px); } 
+        .stack-container:hover .stack-card:nth-child(4) { transform: translate(140px, 140px); }
+
+        @media (max-width: 600px) {
+            .stack-container {
+                width: 240px;
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+                <li><a href="movies.html" style="color: var(--accent-red); text-decoration: line-through;">[ 电影 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section">
+            <a href="index.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; HOME</a>
+            <h1 class="site-title" style="font-size: 3rem; letter-spacing: 5px;">CINEMA</h1>
+            <h2 class="site-subtitle" style="font-family: var(--font-serif); margin-top: 0.5rem; color: #888;">观 影</h2>
+            <div class="divider-symbol">†</div>
+            <div class="mantra">
+                <p>Frames of memory.</p>
+            </div>
+        </section>
+
+        <section class="movies-container">
+            
+            <!-- 模块一：无可指摘 -->
+            <!-- 顺序：1.发条橙 2.爱的曝光 3.风的故事 4.孤寂午后 -->
+            <!-- 叠放显示顺序(视觉上Top->Bottom): 发条橙 -> 爱的曝光 -> 风的故事 -> 孤寂午后 -->
+            <!-- 代码结构顺序(HTML中1->4): Bottom -> Top -->
+            <!-- 所以: 
+                 1(Bottom): 孤寂午后
+                 2: 风的故事
+                 3: 爱的曝光
+                 4(Top): 发条橙
+            -->
+            <a href="movies_impeccable.html" class="movie-section" style="text-decoration: none;">
+                <header class="section-header">
+                    <h2 class="section-title">无可指摘</h2>
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #666; margin-top: 5px;">IMPECCABLE</div>
+                </header>
+
+                <div class="stack-container">
+                    <div class="stack-card">
+                        <img src="images/movie_afternoons_of_solitude.jpg" class="poster-image" alt="孤寂午后">
+                    </div>
+                    <div class="stack-card">
+                        <img src="images/movie_a_tale_of_the_wind.jpg" class="poster-image" alt="风的故事">
+                    </div>
+                    <div class="stack-card">
+                        <img src="images/movie_love_exposure.jpg" class="poster-image" alt="爱的曝光">
+                    </div>
+                    <div class="stack-card">
+                        <img src="images/movie_clockwork_orange.jpg" class="poster-image" alt="发条橙">
+                    </div>
+                </div>
+            </a>
+
+            <!-- 模块二：私人情感 -->
+            <!-- 顺序：1.安妮霍尔 2.殉难者 3.姑奶奶 4.厉鬼将映 -->
+            <!-- 叠放显示顺序(视觉上Top->Bottom): 安妮霍尔 -> 殉难者 -> 姑奶奶 -> 厉鬼将映 -->
+            <!-- 代码结构顺序(HTML中1->4): Bottom -> Top -->
+            <!-- 所以:
+                 1(Bottom): 厉鬼将映
+                 2: 姑奶奶
+                 3: 殉难者
+                 4(Top): 安妮霍尔
+            -->
+            <a href="movies_private.html" class="movie-section" style="text-decoration: none;">
+                <header class="section-header">
+                    <h2 class="section-title">私人情感</h2>
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #666; margin-top: 5px;">PRIVATE EMOTIONS</div>
+                </header>
+
+                <div class="stack-container">
+                    <div class="stack-card">
+                        <img src="images/movie_coming_soon.jpg" class="poster-image" alt="厉鬼将映">
+                    </div>
+                    <div class="stack-card">
+                        <img src="images/movie_madame.jpg" class="poster-image" alt="姑奶奶">
+                    </div>
+                    <div class="stack-card">
+                        <img src="images/movie_martyrs.jpg" class="poster-image" alt="殉难者">
+                    </div>
+                    <div class="stack-card">
+                        <img src="images/movie_annie_hall.jpg" class="poster-image" alt="安妮霍尔">
+                    </div>
+                </div>
+            </a>
+
+        </section>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. CINEMA ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无可指摘 | 电影 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .movies-detail-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 4rem 2.5rem;
+            align-items: start;
+        }
+
+        .movie-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-decoration: none;
+            group: 'movie-card';
+        }
+
+        .poster-frame {
+            width: 100%;
+            aspect-ratio: 2/3;
+            background-color: #111;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+            border: 1px solid #333;
+        }
+
+        .poster-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5) contrast(1.2);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .movie-item:hover .poster-frame {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+            border-color: var(--accent-red);
+        }
+
+        .movie-item:hover .poster-image {
+            filter: brightness(1.1) contrast(1.1);
+            transform: scale(1.05);
+        }
+
+        .movie-info {
+            text-align: center;
+        }
+
+        .movie-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+            transition: color 0.3s;
+        }
+
+        .movie-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .movie-item:hover .movie-title {
+            color: var(--accent-red);
+        }
+
+        @media (max-width: 600px) {
+            .movie-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+                <li><a href="movies.html" style="color: var(--accent-red); text-decoration: line-through;">[ 电影 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section">
+            <a href="movies.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; MOVIES</a>
+            <h1 class="site-title" style="font-size: 2.5rem; letter-spacing: 3px;">IMPECCABLE</h1>
+            <h2 class="site-subtitle" style="font-family: var(--font-serif); margin-top: 0.5rem; color: #888;">无可指摘</h2>
+            <div class="divider-symbol">†</div>
+        </section>
+
+        <section class="movies-detail-container">
+            <div class="movie-grid">
+                
+                <!-- 1. 发条橙 A Clockwork Orange -->
+                <div class="movie-item">
+                    <div class="poster-frame">
+                        <img src="images/movie_clockwork_orange.jpg" class="poster-image" alt="发条橙">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">发条橙</h3>
+                        <div class="movie-meta">Stanley Kubrick / 1971</div>
+                    </div>
+                </div>
+
+                <!-- 2. 爱的曝光 Love Exposure -->
+                <div class="movie-item">
+                    <div class="poster-frame">
+                        <img src="images/movie_love_exposure.jpg" class="poster-image" alt="爱的曝光">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">爱的曝光</h3>
+                        <div class="movie-meta">Shion Sono / 2008</div>
+                    </div>
+                </div>
+
+                <!-- 3. 风的故事 Une histoire de vent -->
+                <div class="movie-item">
+                    <div class="poster-frame">
+                        <img src="images/movie_a_tale_of_the_wind.jpg" class="poster-image" alt="风的故事">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">风的故事</h3>
+                        <div class="movie-meta">Joris Ivens / 1988</div>
+                    </div>
+                </div>
+
+                <!-- 4. 孤寂午后 -->
+                <div class="movie-item">
+                    <div class="poster-frame">
+                        <img src="images/movie_afternoons_of_solitude.jpg" class="poster-image" alt="孤寂午后">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">孤寂午后</h3>
+                        <div class="movie-meta">Albert Serra / 2024</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. CINEMA ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

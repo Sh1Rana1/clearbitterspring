@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我什么都不需要我只需要你拥抱我一直一直 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2rem 2rem 6rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #ddd;
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+            text-indent: 2em;
+        }
+        
+        .article-content p:first-of-type {
+            text-indent: 0;
+        }
+
+        @media (max-width: 600px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+            .article-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section" style="padding-bottom: 2rem;">
+            <a href="essays.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; ESSAYS</a>
+        </section>
+
+        <article class="article-container">
+            <header class="article-header">
+                <h1 class="article-title">我什么都不需要我只需要你拥抱我一直一直</h1>
+                <div class="article-meta">2025.9.14 16:27</div>
+            </header>
+            
+            <div class="article-content">
+                <p>所以你相信你是安全的对么</p>
+
+                <p>你相信总有人可以站在你身边 你知道那些信任和保护都有条件 可那些条件不是很苛刻</p>
+
+                <p>你相信祖国 相信亲人 相信爱人 相信朋友 相信人本身 相信过去 相信现在 相信未来</p>
+
+                <p>你相信</p>
+
+                <p>可事实就是 你无论变得多漂亮 你的整个青春期都没得到过任何一个人眷恋的眼神</p>
+
+                <p>你可以和妈妈成年后还睡在一张床上 只要妈妈在你觉得什么问题都没关系</p>
+
+                <p>13年的寒假 你站在老家的院子里 全部 全部都是雪 大家都走远了 只有你一个人站在雪里 晚上睡觉你听见妈妈和别人说你时叫的是你的全名</p>
+
+                <p>你们曾经那么好 可上周打电话的时候你们都哭了</p>
+
+                <p>你热爱生命对么 你相信只要活着就都可以变好</p>
+
+                <p>你看书 看电影 看到所有感官放大一百倍</p>
+
+                <p>一个人 大字不识一个 买一把最便宜的刀 你就没命了</p>
+            </div>
+        </article>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. TEXT ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

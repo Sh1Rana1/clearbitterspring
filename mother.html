@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妈妈 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 阅读页面特定样式 */
+        .article-container {
+            width: 100%;
+            max-width: 700px; /* 较窄的宽度适合阅读 */
+            margin: 0 auto;
+            padding: 4rem 2rem 8rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2; /* 宽松的行高 */
+            color: #ccc; /* 略暗的文字，更适合沉浸阅读 */
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+        }
+
+        /* 强调句样式 */
+        .highlight-text {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* 结尾装饰 */
+        .end-mark {
+            text-align: center;
+            margin-top: 4rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .article-title { font-size: 1.5rem; }
+            .article-content { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="article-container">
+            <a href="fiction.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 2rem; display: block; font-family: var(--font-mono); text-align: center;">&lt; BACK TO FICTION</a>
+            
+            <header class="article-header">
+                <h1 class="article-title">妈妈</h1>
+                <div class="article-meta">2025.9.23 09:53</div>
+            </header>
+
+            <article class="article-content">
+                <p>别过来——就站在那儿</p>
+
+                <p>你不能再靠近我了，我也不想你靠近。我受够了。我知道我生了你，但我凭什么你又凭什么</p>
+                
+                <p>非要把残存的东西糟践到丁点不剩才满意么</p>
+                
+                <p>我从一开始——就不喜欢你。一开始是我看见你的一开始，当你还在我肚子里时我的确愿为你死去，可从你被分娩的那一刻我们就没关系了</p>
+                
+                <p>我讨厌你依赖我、我讨厌你撒娇、我讨厌你什么事情都问我、我讨厌你说你爱我、我讨厌你哭、我讨厌别人说我们长得像、我讨厌你晚上和我睡到一张床、我讨厌我给你做饭、我讨厌你放学回家、我讨厌我们一起出去时你总是拽着我的胳膊、我讨厌你那么小时整个人都能挂在我身上缩在我怀里</p>
+                
+                <p>别跟我说你不知道这些，我知道你没那么蠢。从一开始，你就知道我厌恶你吧，所以你去找一切让你觉得安全的东西，你去拥护一切让你觉得安全的东西</p>
+                
+                <p>多可悲啊，没有一样东西值得你拥护。你父亲、自然、法律、爱人、友谊、同志，哪怕你自己都不可靠</p>
+                
+                <p>这一点你确实该恨我，因为的确是我未经同意就把你生在了这个没有价值的世界</p>
+                
+                <p>可是——别再过来了！别再因为那些东西不可靠就又想起我了！太恶心了！</p>
+                
+                <p>如果从分娩的那一刻你我就分离，等再相见时我对你爱绝对是忠贞纯净的。可我厌恶你就像你叫我母亲一样是注定的</p>
+                
+                <p>我知道你就像我恨你一样恨我，因为我们共同恨着这个世道，它让我成为你的妈妈</p>
+            </article>
+
+            <div class="end-mark">†</div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 小说页面特定样式 */
+        .fiction-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        .section-header {
+            margin: 5rem 0 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .section-header::before,
+        .section-header::after {
+            content: '';
+            height: 1px;
+            width: 50px;
+            background: #333;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            font-family: var(--font-serif);
+            letter-spacing: 2px;
+        }
+
+        /* 自由网格布局 */
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .story-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: transparent;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 图片容器 - 拍立得/画廊感 */
+        .image-frame {
+            width: 100%;
+            /* 不强制固定比例，但限制最大高度防止过长 */
+            height: 250px; 
+            background-color: #111;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #222;
+            padding: 5px; /* 内边距模拟画框 */
+        }
+
+        .story-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 统一裁剪，整齐 */
+            filter: grayscale(100%) contrast(1.1) brightness(0.9);
+            transition: all 0.5s ease;
+        }
+
+        /* 悬停时恢复色彩 */
+        .story-card:hover .story-image {
+            filter: grayscale(0%) contrast(1.1) brightness(1);
+            transform: scale(1.03);
+        }
+
+        .story-info {
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .story-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .story-card:hover .story-title {
+            color: var(--accent-red);
+        }
+
+        /* 装饰性虚线 */
+        .story-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-red);
+            transition: width 0.3s;
+        }
+
+        .story-card:hover .story-title::after {
+            width: 100%;
+        }
+
+        .story-meta {
+            font-size: 0.85rem;
+            color: #666;
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+            font-style: italic; /* 斜体 */
+        }
+
+        /* 标签样式 */
+        .status-tag {
+            font-size: 0.7rem;
+            padding: 1px 4px;
+            border: 1px solid #333;
+            margin-left: 8px;
+            vertical-align: middle;
+            opacity: 0.7;
+        }
+
+        /* 长篇小说特定样式 */
+        .novel-grid {
+             /* 保持网格布局，但可能需要调整列宽比例，视具体需求 */
+        }
+        
+        .novel-frame {
+            height: 400px; /* 增加高度，改为竖向比例 */
+            width: 280px;  /* 限制宽度，模拟书籍封面比例 */
+            margin: 0 auto; /* 居中 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* 增加阴影，提升立体感 */
+            border: none; /* 移除边框，更像封面 */
+        }
+        
+        .novel-card:hover .novel-frame {
+            transform: translateY(-15px); /* 明显的上浮效果 */
+            box-shadow: 0 25px 50px rgba(0,0,0,0.9); /* 更深的阴影模拟高度 */
+            z-index: 2;
+        }
+
+        .novel-card .story-image {
+            filter: grayscale(100%) brightness(0.8); /* 初始更暗沉，突出神秘感 */
+        }
+
+        .novel-card:hover .story-image {
+            filter: grayscale(0%) brightness(1.1); /* 悬停高亮 */
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem; /* 手机端拉大间距 */
+            }
+            .section-header {
+                margin: 3rem 0 2rem;
+            }
+            .novel-frame {
+                width: 100%; /* 手机端宽度占满 */
+                height: auto;
+                aspect-ratio: 2/3; /* 保持竖向比例 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="movies.html">[ 电影 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section" style="padding-bottom: 1rem;">
+            <a href="works.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; BACK</a>
+            <h1 class="site-title" style="font-size: 2.5rem;">FICTION</h1>
+            <div class="divider-symbol">†</div>
+            <div class="mantra">
+                <p>小说比世界更真实</p>
+            </div>
+        </section>
+
+        <section class="fiction-container">
+            
+            <div class="section-header">
+                <h2 class="section-title">长篇连载</h2>
+            </div>
+            
+            <div class="story-grid novel-grid">
+                <!-- 1. 一代女 -->
+                <a href="generation_woman_chapters.html" class="story-card novel-card">
+                    <div class="image-frame novel-frame">
+                        <img src="images/generation_woman.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">一代女</h3>
+                        <div class="story-meta" style="font-style: normal;">连载中</div>
+                    </div>
+                </a>
+
+                <!-- 2. 怨偶 -->
+                <a href="unhappy_couples_chapters.html" class="story-card novel-card">
+                    <div class="image-frame novel-frame">
+                        <img src="images/unhappy_couples.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">怨偶</h3>
+                        <div class="story-meta" style="font-style: normal;">连载中</div>
+                    </div>
+                </a>
+
+                <!-- 3. 杀人须及春 -->
+                <a href="killing_must_be_spring_chapters.html" class="story-card novel-card">
+                    <div class="image-frame novel-frame">
+                        <img src="images/killing_must_be_spring.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">杀人须及春</h3>
+                        <div class="story-meta" style="font-style: normal;">连载中</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title">短篇集</h2>
+            </div>
+
+            <div class="story-grid">
+                <!-- 妈妈 2025.9.23 -->
+                <a href="mother.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/mother.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">妈妈</h3>
+                        <div class="story-meta">我知道你就像我恨你一样恨我，因为我们共同恨着这个世道，它让我成为你的妈妈</div>
+                    </div>
+                </a>
+
+                <!-- 私奔 2025.7.30 -->
+                <a href="elopement.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/elopement.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">私奔</h3>
+                        <div class="story-meta">斐迪南，我们革命吧</div>
+                    </div>
+                </a>
+
+                <!-- 教皇的遭遇 2025.7.17 -->
+                <a href="pope_encounter.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/pope_encounter.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">教皇的遭遇</h3>
+                        <div class="story-meta">教皇想让异教徒皈依，但教皇知道这是徒劳</div>
+                    </div>
+                </a>
+
+                <!-- 她是革命家 2025.6.26 -->
+                <a href="revolutionary.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/revolutionary.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">她是革命家</h3>
+                        <div class="story-meta">恋人说，因为她是革命家。</div>
+                    </div>
+                </a>
+
+                <!-- 你好公主，晚安 2025.4.7 -->
+                <a href="hello_princess.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/hello_princess.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">你好公主，晚安</h3>
+                        <div class="story-meta">公主遍体鳞伤，最后杀死她的是她自己。</div>
+                    </div>
+                </a>
+
+                <!-- 一个陌生男人的拜访 2025.4.2 -->
+                <a href="stranger_visit.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/stranger_visit.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">一个陌生男人的拜访</h3>
+                        <div class="story-meta">…明天天气很好，我们去公园吧。</div>
+                    </div>
+                </a>
+
+                <!-- 一百元 2025.2.13 -->
+                <a href="hundred_yuan.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/hundred_yuan.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">一百元</h3>
+                        <div class="story-meta">我愿意一辈子陪着他，我爱他，他死了我就把自己烧掉</div>
+                    </div>
+                </a>
+
+                <!-- Ta是他 2025.1.4 -->
+                <a href="he_is_him.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/he_is_him.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">Ta是他</h3>
+                        <div class="story-meta">你真美 我爱你</div>
+                    </div>
+                </a>
+
+                <!-- 世界上最伟大的音乐家 2024.11.24 -->
+                <a href="musician.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/musician.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">世界上最伟大的音乐家</h3>
+                        <div class="story-meta">于是音乐继续，直到Ta声嘶力竭而亡。</div>
+                    </div>
+                </a>
+
+                <!-- 鼓膜 2024.11.11 -->
+                <a href="eardrum.html" class="story-card">
+                    <div class="image-frame">
+                        <img src="images/eardrum.jpg" class="story-image">
+                    </div>
+                    <div class="story-info">
+                        <h3 class="story-title">鼓膜</h3>
+                        <div class="story-meta">yakui的瞳孔又和虹膜一样大了。</div>
+                    </div>
+                </a>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

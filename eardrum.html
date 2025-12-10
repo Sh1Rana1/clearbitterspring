@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鼓膜 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 阅读页面特定样式 */
+        .article-container {
+            width: 100%;
+            max-width: 700px; /* 较窄的宽度适合阅读 */
+            margin: 0 auto;
+            padding: 4rem 2rem 8rem;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .article-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .article-subtitle {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .article-content {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 2; /* 宽松的行高 */
+            color: #ccc; /* 略暗的文字，更适合沉浸阅读 */
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 2rem;
+        }
+
+        /* 强调句样式 */
+        .highlight-text {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        /* 结尾装饰 */
+        .end-mark {
+            text-align: center;
+            margin-top: 4rem;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .article-title { font-size: 1.5rem; }
+            .article-content { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="article-container">
+            <a href="fiction.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 2rem; display: block; font-family: var(--font-mono); text-align: center;">&lt; BACK TO FICTION</a>
+            
+            <header class="article-header">
+                <h1 class="article-title">鼓膜</h1>
+                <div class="article-subtitle">*改写自契科夫《渴睡》</div>
+                <div class="article-meta" style="margin-top: 1rem;">2024.11.11 14:49</div>
+            </header>
+
+            <article class="article-content">
+                <p>紫药水流出鼻腔。</p>
+
+                <p>滑落人中，嘴唇，下巴，略过脖子，滴到白围裙上。</p>
+                
+                <p>yakui浑然不觉。</p>
+                
+                <p>连同婴儿的哭喊、主人的责难。</p>
+                
+                <p>药片溶化途径脑髓、脊椎、神经末梢划刻深蓝紫色冰冷的酥麻；血管里血液爬行，她已经渐入佳境。</p>
+                
+                <p>鼓膜甜蜜地肿胀，婴儿的尖叫泛起波涛般的绮美钝响。</p>
+                
+                <p>“你没听见小主人在哭么！？蠢货！”</p>
+                
+                <p>主人的权杖重击地面，余震震颤了yakui的脚趾直至小腿肚，在膝盖上残留一记酸楚，飘到鼓膜是类似金属的光泽；</p>
+                
+                <p>主人的嘶喊舔舐yakui的鼓膜。</p>
+                
+                <p>鼓膜的愉悦，使得yakui的双眼格外美丽，因为瞳孔覆盖了全部虹膜。</p>
+                
+                <p>主人不耐烦了，他走到摇篮前揪起婴儿的衣领，把婴儿塞到了yakui的怀里。</p>
+                
+                <p>“听见了么？他在哭！”</p>
+                
+                <p>yakui并不知道怀里的是什么，但是那很烫。这并不是自己身体的一部分。</p>
+                
+                <p>很烫。</p>
+                
+                <p>婴儿坠落在地，迸裂开来。</p>
+                
+                <p>“oh——！broke。”</p>
+                
+                <p>yakui双手捂耳跪地惊呼，手指渗出了紫药水。</p>
+                
+                <p>瞳孔骤缩，失温，温暖的摇滚乐一直没有停过。</p>
+                
+                <p>yakui的瞳孔又和虹膜一样大了。</p>
+            </article>
+
+            <div class="end-mark">†</div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

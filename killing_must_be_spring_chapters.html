@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杀人须及春 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 章节列表页面特定样式 */
+        .chapter-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem 8rem;
+            text-align: center;
+        }
+
+        .novel-header {
+            margin-bottom: 4rem;
+        }
+
+        .novel-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .novel-meta {
+            font-family: var(--font-mono);
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .novel-intro {
+            font-family: var(--font-serif);
+            color: #ccc;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .chapter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .chapter-link {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border: 1px solid #333;
+            width: 100%;
+            max-width: 500px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-link:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .chapter-date {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="chapter-container">
+            <a href="fiction.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 3rem; display: block; font-family: var(--font-mono);">&lt; BACK TO FICTION</a>
+            
+            <header class="novel-header">
+                <h1 class="novel-title">杀人须及春</h1>
+                <div class="novel-meta">连载中</div>
+                <div class="novel-intro">
+                    <p>成武三年，杀手须及春横空出世。<br>Ta每年都在春天杀人，立春开张，立夏歇业。<br>所以自从成武三年，江湖便失去了春天。</p>
+                </div>
+            </header>
+
+            <div class="chapter-list">
+                <a href="killing_must_be_spring_1.html" class="chapter-link">
+                    第一章 <span class="chapter-date">2024.9.23</span>
+                </a>
+                <a href="killing_must_be_spring_2.html" class="chapter-link">
+                    第二章 <span class="chapter-date">2025.8.24</span>
+                </a>
+                <!-- 后续章节将添加在此处 -->
+            </div>
+
+            <div class="end-mark" style="margin-top: 4rem;">†</div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. FICTION ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+

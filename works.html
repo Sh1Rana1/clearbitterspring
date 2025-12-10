@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创作 | ClearBitterSpring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 创作页面特定样式 */
+        .works-container {
+            width: 100%;
+            max-width: 1000px; /* 宽一点以容纳三列 */
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 0 2rem 4rem;
+        }
+
+        .category-card {
+            display: flex;
+            border: 1px solid #333;
+            background-color: #050505;
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            overflow: hidden;
+            min-height: 200px; /* 保证高度不空旷 */
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .category-card:hover {
+            border-color: var(--accent-red);
+            transform: translateX(10px); /* 悬停右移 */
+        }
+
+        /* 左侧数字编号 */
+        .card-number {
+            font-family: var(--font-mono);
+            font-size: 3rem;
+            color: #222;
+            padding: 1rem 1.5rem;
+            border-right: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.4s;
+        }
+
+        .category-card:hover .card-number {
+            color: var(--accent-red);
+        }
+
+        /* 中间内容 */
+        .card-content {
+            flex: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-family: "Playfair Display", serif; /* 英文衬线 */
+            font-size: 2.5rem;
+            font-weight: normal;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .card-title-cn {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: bold;
+        }
+
+        .card-desc {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 1rem;
+            max-width: 500px;
+        }
+
+        /* 鼠标悬停显示背景字/图案 */
+        .bg-watermark {
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 8rem;
+            font-family: var(--font-mono);
+            color: rgba(255, 255, 255, 0.02);
+            font-weight: bold;
+            transition: all 0.5s;
+            pointer-events: none;
+        }
+
+        .category-card:hover .bg-watermark {
+            transform: scale(1.1) rotate(-5deg);
+            color: rgba(204, 0, 0, 0.05);
+        }
+
+        /* 箭头指示 */
+        .card-arrow {
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #333;
+            transition: all 0.4s;
+        }
+
+        .category-card:hover .card-arrow {
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .category-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .card-number {
+                border-right: none;
+                border-bottom: 1px solid #222;
+                justify-content: flex-start;
+                font-size: 2rem;
+                padding: 1rem;
+            }
+            .card-arrow {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏切换按钮 -->
+    <button class="sidebar-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+    </button>
+
+    <aside class="sidebar">
+        <div class="logo">MY BLOG</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">[ 首页 ]</a></li>
+                <li><a href="music.html">[ 音乐 ]</a></li>
+                <li><a href="movies.html">[ 电影 ]</a></li>
+                <li><a href="works.html" style="color: var(--accent-red); text-decoration: line-through;">[ 创作 ]</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <section class="header-section" style="padding-bottom: 3rem;">
+            <a href="index.html" class="back-link" style="color: #666; text-decoration: none; margin-bottom: 1rem; display: block; font-family: var(--font-mono);">&lt; BACK</a>
+            <h1 class="site-title" style="font-size: 2.5rem;">LITERARY WORKS</h1>
+            <div class="divider-symbol">†</div>
+            <div class="mantra">
+                <p>V O I D</p>
+            </div>
+        </section>
+
+        <section class="works-container">
+            <!-- 1. 诗歌 -->
+            <a href="poetry.html" class="category-card">
+                <div class="card-number">01</div>
+                <div class="card-content">
+                    <h2 class="card-title">POETRY <span class="card-title-cn">诗歌</span></h2>
+                    <p class="card-desc">// Exile is your only motherland. 诗人啊，你的祖国，就是你必定被逐而离去的地方。</p>
+                </div>
+                <div class="bg-watermark">POET</div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <!-- 2. 随笔 -->
+            <a href="essays.html" class="category-card">
+                <div class="card-number">02</div>
+                <div class="card-content">
+                    <h2 class="card-title">ESSAYS <span class="card-title-cn">随笔</span></h2>
+                    <p class="card-desc">// Absurdity and happiness. 关于幸福与荒谬现实的观察记录。</p>
+                </div>
+                <div class="bg-watermark">ESSAY</div>
+                <div class="card-arrow">→</div>
+            </a>
+
+            <!-- 3. 小说 -->
+            <a href="fiction.html" class="category-card">
+                <div class="card-number">03</div>
+                <div class="card-content">
+                    <h2 class="card-title">FICTION <span class="card-title-cn">小说</span></h2>
+                    <p class="card-desc">// Truer than reality. 小说比世界更真实。</p>
+                </div>
+                <div class="bg-watermark">STORY</div>
+                <div class="card-arrow">→</div>
+            </a>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 ClearBitterSpring. TEXT ARCHIVE.</p>
+        </footer>
+    </main>
+
+    <script>
+        const sidebar = document.querySelector('.sidebar');
+        const toggleBtn = document.querySelector('.sidebar-toggle');
+        const mainContent = document.querySelector('main');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            toggleBtn.classList.toggle('active');
+        });
+
+        mainContent.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') && !e.target.closest('.sidebar-toggle')) {
+                sidebar.classList.remove('active');
+                toggleBtn.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
+
